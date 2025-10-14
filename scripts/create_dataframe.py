@@ -8,16 +8,15 @@ def load_or_build_combined(json_folder, output_file):
     If `output_file` already exists, loads it instead of rebuilding.
     """
     if os.path.exists(output_file):
-        print(f"File already exists — loading {output_file} ...")
-        df = pd.read_csv(output_file)
+        print(f"File already exists")
+        return
     else:
-        print("Building new combined DataFrame from JSON files...")
+        print("Building new combined DataFrame from JSON files")
         paths = Path(json_folder).glob("*.json")
         df = pd.DataFrame([pd.read_json(p, typ="series") for p in paths])
         print(f"Combined DataFrame saved to {output_file}")
         df.to_csv(output_file)
 
-    print(f"Loaded {len(df):,} rows and {len(df.columns)} columns.")
     return df
 
 # execute
